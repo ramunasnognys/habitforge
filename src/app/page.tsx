@@ -20,19 +20,7 @@ export default function Home() {
   });
 
   // Calculate stats
-  const totalHabits = habits.length;
-  
-  const todayString = today.toISOString().split('T')[0];
-  const completedToday = habits.filter(
-    (habit) => habit.completedDates?.includes(todayString)
-  ).length;
-  const todayProgress = totalHabits > 0 ? Math.round((completedToday / totalHabits) * 100) : 0;
-
-  // Calculate best current streak
-  const bestStreak = habits.reduce((max, habit) => {
-    const streak = habit.currentStreak || 0;
-    return streak > max ? streak : max;
-  }, 0);
+  const totalHabits = habits.filter(h => !h.archived).length;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
@@ -51,11 +39,7 @@ export default function Home() {
 
         {/* Stats Overview */}
         <div className="mb-8">
-          <StatsOverview
-            totalHabits={totalHabits}
-            todayProgress={todayProgress}
-            bestStreak={bestStreak}
-          />
+          <StatsOverview />
         </div>
 
         {/* Today's Habits */}

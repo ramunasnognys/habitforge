@@ -6,19 +6,20 @@ import { useEffect, useState } from 'react';
 
 export default function StatsOverview() {
   const { habits, completions } = useHabitStore();
+  const getStreak = useHabitStore((state) => state.getStreak);
   const [animatedStats, setAnimatedStats] = useState({ count: 0, percentage: 0, streak: 0 });
 
   // Calculate stats
-  const activeHabits = habits.filter(h => h.isActive).length;
+  const activeHabits = habits.filter(h => !h.archived).length;
   
   const today = new Date().toISOString().split('T')[0];
-  const todayCompletions = completions.filter(c => c.date === today);
+  const todayCompletions = completions.filter(c => c.date === today && c.completed);
   const completionPercentage = activeHabits > 0 
     ? Math.round((todayCompletions.length / activeHabits) * 100) 
     : 0;
 
   const bestStreak = habits.reduce((max, habit) => 
-    Math.max(max, habit.currentStreak || 0), 0
+    Math.max(max, getStreak(habit.id)), 0
   );
 
   // Animate numbers on mount
