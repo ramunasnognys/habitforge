@@ -1,6 +1,6 @@
 'use client';
 
-import { useStore } from '@/lib/store';
+import { useHabitStore } from '@/lib/store';
 import Header from '@/components/Header';
 import HabitList from '@/components/HabitList';
 import StatsOverview from '@/components/StatsOverview';
@@ -8,7 +8,7 @@ import AddHabitButton from '@/components/AddHabitButton';
 import { Calendar } from 'lucide-react';
 
 export default function Home() {
-  const habits = useStore((state) => state.habits);
+  const habits = useHabitStore((state) => state.habits);
 
   // Get today's date
   const today = new Date();
